@@ -22,13 +22,21 @@ public class User {
     private String name;
     private String email;
 
-    @OneToMany
-    private List<Cart> shoppingCart;
+    @OneToOne(mappedBy = "user")
+    private Cart cart;
 
     public static boolean isAValidEmail(User user){
         if(!user.getEmail().trim().contains("@")){
             return false;
         }
         return true;
+    }
+
+    public void initializeCart(Cart cart){
+        if(cart == null){
+            throw new IllegalArgumentException("Error! the cart cannot be null");
+        }
+        this.cart = cart;
+        cart.setUser(this);
     }
 }

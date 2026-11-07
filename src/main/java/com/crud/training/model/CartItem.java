@@ -1,30 +1,28 @@
 package com.crud.training.model;
 
 import com.crud.training.model.pk.CartItemPK;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
+import lombok.*;
 
 @Entity
 @NoArgsConstructor
 @AllArgsConstructor
 @Getter
 @Setter
+@EqualsAndHashCode
 public class CartItem {
     @EmbeddedId
     private CartItemPK pk = new CartItemPK();
     private Integer quantity;
-    private Double price;
 
-    public CartItem(Cart cart,Product product,Integer quantity,Double price){
+    public CartItem(Cart cart,Product product,Integer quantity){
         pk.setCart(cart);
         pk.setProduct(product);
         this.quantity = quantity;
-        this.price = price;
     }
 
+    @JsonIgnore
     public Cart getCart(){
         return pk.getCart();
     }
@@ -39,6 +37,9 @@ public class CartItem {
         pk.setProduct(product);
     }
     public Double getSubTotal(){
-        return price * quantity;
+        if (getProduct().getUnitPrice() == null || quantity == null){
+            return null;
+        }
+        return getProduct().getUnitPrice() * quantity;
     }
 }

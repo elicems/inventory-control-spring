@@ -1,7 +1,9 @@
 package com.crud.training.controller;
 
+import com.crud.training.dto.CartItemsRequest;
 import com.crud.training.model.Cart;
 import com.crud.training.model.CartItem;
+import com.crud.training.model.Product;
 import com.crud.training.services.CartService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -11,7 +13,7 @@ import java.net.URI;
 import java.util.List;
 
 @RestController
-@RequestMapping(value = "/api/carrinho")
+@RequestMapping(value = "/api/cart")
 public class CartController {
     private final CartService service;
 
@@ -25,9 +27,9 @@ public class CartController {
         return ResponseEntity.ok().body(list);
     }
 
-    @GetMapping(value = "/cartItem/{name}")
-    public ResponseEntity<Cart> findByName(@PathVariable String name){
-        Cart cart = service.findByName(name);
+    @GetMapping(value = "/cartItem/{id}")
+    public ResponseEntity<Cart> findById(@PathVariable Long id){
+        Cart cart = service.findById(id);
         return ResponseEntity.ok().body(cart);
     }
 
@@ -37,16 +39,14 @@ public class CartController {
         return ResponseEntity.noContent().build();
     }
 
-    public ResponseEntity<Cart> insert(@RequestBody Cart cart){
-        cart = service.insert(cart);
+    @PostMapping(value = "/{id}")
+    public ResponseEntity<Cart> insert(@PathVariable Long id, CartItemsRequest request, Cart cart){
+        cart = service.insert(request);
         URI uri = ServletUriComponentsBuilder.fromCurrentRequest().path("/{id}")
                 .buildAndExpand(cart.getId()).toUri();
         return ResponseEntity.created(uri).body(cart);
     }
 
-//    public ResponseEntity<Cart> updateQuantity(@PathVariable Long id, CartItem item){
-//        item = service.update(id,item);
-//    }
 
 
 

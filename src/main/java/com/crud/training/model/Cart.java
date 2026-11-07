@@ -6,6 +6,7 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @Entity
@@ -20,11 +21,11 @@ public class Cart {
     private Long id;
 
     @OneToOne
-    @JoinColumn(name = "user_id")
+    @JoinColumn(name = "user_id", unique = true)
     private User user;
 
-    @OneToMany
-    private List<CartItem> items;
+    @OneToMany(mappedBy = "pk.cart", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<CartItem> items = new ArrayList<>();
 
     public Double getTotal(){
         Double sum = 0.0;
@@ -34,4 +35,22 @@ public class Cart {
         return sum;
     }
 
+    public void addItem(Product product, Integer quantity){
+        if(found(product)){
+            sumQuantity(product,quantity);
+            return;
+        }
+        items.add(new CartItem(this,product,quantity));
+    }
+
+    private void sumQuantity(Product newProduct, Integer quantity){
+        for(CartItem i : items){
+            if(i.getProduct().getId().equals(newProduct.getId())){
+                i.setQuantity(quantity + i.getQuantity());
+            }
+        }
+    }
+    private boolean found(Product product){
+        return items.stream().anyMatch(i -> i.getProduct().getId().equals(product.getId()));
+    }
 }

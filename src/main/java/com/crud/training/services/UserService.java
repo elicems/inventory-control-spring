@@ -1,5 +1,6 @@
 package com.crud.training.services;
 
+import com.crud.training.model.Cart;
 import com.crud.training.model.User;
 import com.crud.training.repositories.UserRepository;
 import com.crud.training.services.exceptions.DatabaseException;
@@ -31,6 +32,7 @@ public class UserService {
         if(!isAValidEmail(newUser) || isADuplicatedEmail(newUser)){
             return null;
         }
+        newUser.initializeCart(new Cart());
         return repo.save(newUser);
     }
     public void delete(Long id){
