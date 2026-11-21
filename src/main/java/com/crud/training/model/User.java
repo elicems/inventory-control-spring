@@ -1,6 +1,7 @@
 package com.crud.training.model;
 
 import com.crud.training.services.exceptions.DatabaseException;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -22,7 +23,8 @@ public class User {
     private String name;
     private String email;
 
-    @OneToOne(mappedBy = "user")
+
+    @OneToOne(mappedBy = "user",cascade = CascadeType.ALL,orphanRemoval = true)
     private Cart cart;
 
     public static boolean isAValidEmail(User user){

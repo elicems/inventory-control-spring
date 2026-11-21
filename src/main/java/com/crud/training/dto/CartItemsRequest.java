@@ -1,8 +1,8 @@
 package com.crud.training.dto;
 
-import com.crud.training.model.Product;
 import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Positive;
 
-public record CartItemsRequest(Long productId,
-                               @NotNull Integer quantity) {
+public record CartItemsRequest(@NotNull Long productId,
+                               @Positive @NotNull Integer quantity) {
 }
