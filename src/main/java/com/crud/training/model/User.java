@@ -23,8 +23,8 @@ public class User {
     private String name;
     private String email;
 
-
-    @OneToOne(mappedBy = "user",cascade = CascadeType.ALL,orphanRemoval = true)
+    @OneToOne(cascade = CascadeType.ALL,orphanRemoval = true)
+    @JoinColumn(name = "cart_id",referencedColumnName = "id")
     private Cart cart;
 
     public static boolean isAValidEmail(User user){
@@ -41,4 +41,5 @@ public class User {
         this.cart = cart;
         cart.setUser(this);
     }
+
 }

@@ -11,6 +11,7 @@ import com.crud.training.repositories.UserRepository;
 import com.crud.training.services.exceptions.ObjectNotFoundException;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
 import java.util.Optional;
 
 @Service
@@ -27,15 +28,21 @@ public class CartService {
         this.userService = userService;
     }
 
-    public Cart findCartByUserId(Long userId){
-        Optional<Cart> cart = repo.findCartByUser_Id(userId);
-        return cart.orElseThrow(() -> new ObjectNotFoundException("Error! The user cart is null"));
+    public List<Cart> findAll(){
+        return repo.findAll();
     }
 
-    public Cart addItemInUserCart(Long userId,CartItemsRequest request){
-        Cart cart = findCartByUserId(userId);
-        Product product = productServices.findById(request.productId());
-        cart.addItem(product, request.quantity());
+    public Cart findById(Long id){
+        Optional<Cart> obj = repo.findById(id);
+        return obj.orElseThrow(() -> new ObjectNotFoundException(id));
+    }
+
+    public Cart addItems(CartItemsRequest item,Cart cart){
+        Product product = productServices.findById(item.productId());
+        if(product.getId() == null || cart.getId() == null){
+            throw new ObjectNotFoundException("Object not found");
+        }
+        cart.addItem(product, item.quantity());
         return repo.save(cart);
     }
 }

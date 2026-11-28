@@ -21,11 +21,11 @@ public class Cart {
     @GeneratedValue(strategy = GenerationType.AUTO)
     private Long id;
 
+    @OneToOne(mappedBy = "cart",orphanRemoval = true)
     @JsonIgnore
-    @OneToOne
-    @JoinColumn(name = "user_id", unique = true)
     private User user;
 
+    @JsonIgnore
     @OneToMany(mappedBy = "pk.cart", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<CartItem> items = new ArrayList<>();
 

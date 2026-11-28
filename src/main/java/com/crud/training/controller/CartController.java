@@ -7,9 +7,13 @@ import com.crud.training.services.ProductServices;
 import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
+
+import java.net.URI;
+import java.util.List;
 
 @RestController
-@RequestMapping(value = "/api/cart")
+@RequestMapping(value = "/api/carts")
 public class CartController {
     private final CartService service;
 
@@ -20,14 +24,22 @@ public class CartController {
         this.services = services;
     }
 
-    @GetMapping(value = "/userCart/{UserId}")
-    public ResponseEntity<Cart> findCartByUserId(@PathVariable Long userId){
-        Cart cart = service.findCartByUserId(userId);
+    @GetMapping
+    public ResponseEntity<List<Cart>> findAll(){
+        List<Cart> list = service.findAll();
+        return ResponseEntity.ok().body(list);
+    }
+
+    @GetMapping(value = "/{Id}")
+    public ResponseEntity<Cart> findCartByUserId(@PathVariable Long Id){
+        Cart cart = service.findById(Id);
         return ResponseEntity.ok().body(cart);
     }
-    @PostMapping(value = "/userCart/{userId}")
-    public ResponseEntity<Cart> addItemInUserCart(@PathVariable Long userId, @RequestBody @Valid CartItemsRequest request){
-        Cart cart = service.addItemInUserCart(userId,request);
+
+    @PostMapping(value = "/{id}")
+    public ResponseEntity<Cart> addItem(@RequestBody CartItemsRequest item,@PathVariable Long id){
+        Cart cart = service.findById(id);
+        cart = service.addItems(item,cart);
         return ResponseEntity.ok().body(cart);
     }
 
