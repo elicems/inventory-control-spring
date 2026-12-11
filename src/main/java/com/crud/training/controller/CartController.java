@@ -1,6 +1,7 @@
 package com.crud.training.controller;
 
 import com.crud.training.dto.CartItemsRequest;
+import com.crud.training.dto.CartResponse;
 import com.crud.training.model.Cart;
 import com.crud.training.services.CartService;
 import com.crud.training.services.ProductServices;
@@ -11,6 +12,8 @@ import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
 import java.net.URI;
 import java.util.List;
+import java.util.Set;
+import java.util.stream.Collectors;
 
 @RestController
 @RequestMapping(value = "/api/carts")
@@ -37,7 +40,7 @@ public class CartController {
     }
 
     @PostMapping(value = "/{id}")
-    public ResponseEntity<Cart> addItem(@RequestBody CartItemsRequest item,@PathVariable Long id){
+    public ResponseEntity<Cart> addItem(@RequestBody CartItemsRequest item, @PathVariable Long id){
         Cart cart = service.findById(id);
         cart = service.addItems(item,cart);
         return ResponseEntity.ok().body(cart);

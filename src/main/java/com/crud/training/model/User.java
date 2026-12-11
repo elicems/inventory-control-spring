@@ -2,6 +2,7 @@ package com.crud.training.model;
 
 import com.crud.training.services.exceptions.DatabaseException;
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -23,6 +24,7 @@ public class User {
     private String name;
     private String email;
 
+    @JsonManagedReference
     @OneToOne(cascade = CascadeType.ALL,orphanRemoval = true)
     @JoinColumn(name = "cart_id",referencedColumnName = "id")
     private Cart cart;
