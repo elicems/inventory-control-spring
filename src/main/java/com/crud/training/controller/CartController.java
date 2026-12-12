@@ -1,20 +1,12 @@
 package com.crud.training.controller;
 
 import com.crud.training.dto.ApiResponse;
-import com.crud.training.dto.CartResponse;
 import com.crud.training.model.Cart;
 import com.crud.training.services.CartService;
 import com.crud.training.services.ProductServices;
 import com.crud.training.services.exceptions.ObjectNotFoundException;
-import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
-
-import java.net.URI;
-import java.util.List;
-import java.util.Set;
-import java.util.stream.Collectors;
 
 import static org.springframework.http.HttpStatus.NOT_FOUND;
 
