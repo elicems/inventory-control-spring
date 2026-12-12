@@ -1,6 +1,5 @@
 package com.crud.training.services;
 
-import com.crud.training.dto.CartItemsRequest;
 import com.crud.training.dto.CartResponse;
 import com.crud.training.model.Cart;
 import com.crud.training.model.CartItem;

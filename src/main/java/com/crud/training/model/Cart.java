@@ -33,7 +33,6 @@ public class Cart {
     private User user;
 
 
-    @JsonIgnore
     @OneToMany(mappedBy = "cart", cascade = CascadeType.ALL, orphanRemoval = true)
     private Set<CartItem> items = new HashSet<>();
 

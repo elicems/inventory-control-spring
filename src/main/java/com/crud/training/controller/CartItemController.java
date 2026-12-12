@@ -21,7 +21,8 @@ public class CartItemController {
     }
 
     @PostMapping("/item/add")
-    public ResponseEntity<ApiResponse> addCartItem(@RequestParam Long cartId, @RequestParam Long productId,
+    public ResponseEntity<ApiResponse> addCartItem(@RequestParam(required = false) Long cartId,
+                                                   @RequestParam Long productId,
                                                    @RequestParam Integer quantity){
         try {
             if(cartId == null){
