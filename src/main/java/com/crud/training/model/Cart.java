@@ -9,6 +9,7 @@ import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import org.antlr.v4.runtime.InputMismatchException;
 
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -38,33 +39,19 @@ public class Cart {
 
     private Double totalAmount;
 
-
-    public Double getTotal(){
-        double sum = 0.0;
-        for(CartItem item:items){
-            sum += item.getSubTotal();
-        }
-        return sum;
+    public void addItem(CartItem item){
+       this.getItems().add(item);
+       item.setCart(this);
+       updateTotalAmount();
     }
 
-    public void addItem(Product product, Integer quantity){
-        if(product != null && quantity > 0){
-            if (!found(product)){
-                items.add(new CartItem(this,product,quantity));
-            }else {
-                sumQuantityIfAProductExists(product,quantity);
+    private void updateTotalAmount() {
+        for(CartItem i:items){
+            Double unitPrice = i.getUnitPrice();
+            if(unitPrice != null){
+                this.totalAmount = i.getUnitPrice() * i.getQuantity();
+                return;
             }
-        }else {
-            throw new ObjectNotFoundException("Product not found");
         }
-    }
-
-    private void sumQuantityIfAProductExists(Product newProduct, Integer quantity){
-        if (found(newProduct)){
-            newProduct.setQuantity(newProduct.getQuantity() + quantity);
-        }
-    }
-    private boolean found(Product product){
-        return items.stream().anyMatch(i -> i.getProduct().getId().equals(product.getId()));
     }
 }

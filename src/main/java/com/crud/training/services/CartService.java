@@ -13,39 +13,40 @@ import org.springframework.stereotype.Service;
 import java.util.List;
 import java.util.Optional;
 import java.util.Set;
+import java.util.concurrent.atomic.AtomicLong;
 import java.util.stream.Collectors;
 
 @Service
 public class CartService {
-    private final CartRepository repo;
-    private final ProductServices productServices;
-    private final UserRepository userRepo;
-    private final UserService userService;
+    private final CartRepository cartRepository;
+    private final AtomicLong idCartGenerator = new AtomicLong(0);
 
-    public CartService(CartRepository repo, ProductServices productServices, UserRepository userRepo, UserService userService){
-        this.repo = repo;
-        this.productServices = productServices;
-        this.userRepo = userRepo;
-        this.userService = userService;
+    public CartService(CartRepository cartRepository) {
+        this.cartRepository = cartRepository;
     }
 
-    public List<Cart> findAll(){
-        return repo.findAll();
+    public Cart getCart(Long id){
+        Cart cart = cartRepository.findById(id).orElseThrow(() -> new ObjectNotFoundException("Cart not found"));
+        Double totalAmount = cart.getTotalAmount();
+        cart.setTotalAmount(totalAmount);
+        return cartRepository.save(cart);
     }
 
-    public Cart findById(Long id){
-        Optional<Cart> obj = repo.findById(id);
-        return obj.orElseThrow(() -> new ObjectNotFoundException(id));
+    public Long initializeNewCart(){
+        Cart cart = new Cart();
+        Long newCartId = idCartGenerator.incrementAndGet();
+        cart.setId(newCartId);
+        return cartRepository.save(cart).getId();
+    }
+    public Cart getCartByUserId(Long id){
+        return cartRepository.findByUserId(id);
     }
 
-    public Cart addItems(CartItemsRequest item, Cart cart){
-        Product product = productServices.findById(item.productId());
-        if(product.getId() == null || cart.getId() == null){
-            throw new ObjectNotFoundException("Object not found");
-        }
-        cart.addItem(product, item.quantity());
-        return repo.save(cart);
+    public Double getTotalAmount(Long id){
+        Cart cart = getCart(id);
+        return cart.getTotalAmount();
     }
+
 }
 
 
