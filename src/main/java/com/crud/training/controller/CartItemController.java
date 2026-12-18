@@ -34,4 +34,16 @@ public class CartItemController {
             return ResponseEntity.status(NOT_FOUND).body(new ApiResponse(e.getMessage(),null));
         }
     }
+
+    @PatchMapping("item/edit")
+    public ResponseEntity<ApiResponse> editCartItem(@RequestParam(required = false) Long cartId,
+                                                    @RequestParam Long productId,
+                                                    @RequestParam Integer quantity){
+        try {
+            cartItemService.editItemQuantity(cartId,productId,quantity);
+            return ResponseEntity.ok(new ApiResponse("Quantity changed",null));
+        }catch (ObjectNotFoundException e){
+            return ResponseEntity.status(NOT_FOUND).body(new ApiResponse(e.getMessage(),null));
+        }
+    }
 }

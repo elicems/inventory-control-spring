@@ -45,6 +45,16 @@ public class CartItemService {
         cartRepository.save(cart);
     }
 
+    public void editItemQuantity(Long cartId, Long productId, Integer quantity){
+        CartItem item = getCartItem(cartId,productId);
+       try{
+           item.setQuantity(quantity);
+           cartItemRepository.save(item);
+       }catch (ObjectNotFoundException e){
+           throw new ObjectNotFoundException(item.getId());
+       }
+    }
+
     public CartItem getCartItem(Long cartId, Long productId){
         Cart cart = cartService.getCart(cartId);
         return cart.getItems()
