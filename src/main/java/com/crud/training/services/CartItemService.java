@@ -1,15 +1,11 @@
 package com.crud.training.services;
 
-import com.crud.training.dto.CartResponse;
 import com.crud.training.model.Cart;
 import com.crud.training.model.CartItem;
 import com.crud.training.model.Product;
 import com.crud.training.repositories.CartItemRepository;
 import com.crud.training.repositories.CartRepository;
-import com.crud.training.services.exceptions.DatabaseException;
 import com.crud.training.services.exceptions.ObjectNotFoundException;
-import org.springframework.dao.DataIntegrityViolationException;
-import org.springframework.dao.EmptyResultDataAccessException;
 import org.springframework.stereotype.Service;
 
 @Service
@@ -34,6 +30,10 @@ public class CartItemService {
                 filter(i -> i.getProduct().getId().equals(productId)).
                 findFirst().
                 orElse(new CartItem());
+        if(product.getQuantity() < quantity){
+            cartItem.setCart(null);
+            throw new IllegalArgumentException("Insufficient quantity in stock");
+        }
         if(cartItem.getId() == null){
             cartItem.setCart(cart);
             cartItem.setProduct(product);
