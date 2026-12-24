@@ -49,13 +49,23 @@ public class CartItemService {
     }
 
     public void editItemQuantity(Long cartId, Long productId, Integer quantity){
-        CartItem item = getCartItem(cartId,productId);
-       try{
-           item.setQuantity(quantity);
-           cartItemRepository.save(item);
-       }catch (ObjectNotFoundException e){
-           throw new ObjectNotFoundException(item.getId());
-       }
+        Cart cart = cartService.getCart(cartId);
+        cart.getItems()
+                .stream()
+                .filter(i -> i.getProduct().getId().equals(productId))
+                .findFirst()
+                .ifPresent(i -> {
+                    i.setQuantity(quantity);
+                    i.setUnitPrice(i.getProduct().getUnitPrice());
+                    i.setTotalPrice();
+                } );
+
+        Double totalAmount = cart.getItems().stream()
+                .mapToDouble(CartItem::getTotalPrice)
+                .sum();
+
+        cart.setTotalAmount(totalAmount);
+        cartRepository.save(cart);
     }
 
     public void removeItemFromCart(Long cartId, Long productId){
