@@ -30,6 +30,7 @@ public class Cart {
 
     @OneToOne
     @JoinColumn(name = "user_id")
+    @JsonIgnore
     private User user;
 
 
@@ -42,6 +43,12 @@ public class Cart {
        this.getItems().add(item);
        item.setCart(this);
        updateTotalAmount();
+    }
+
+    public void removeItem(CartItem item){
+        this.items.remove(item);
+        item.setCart(null);
+        updateTotalAmount();
     }
 
     private void updateTotalAmount() {

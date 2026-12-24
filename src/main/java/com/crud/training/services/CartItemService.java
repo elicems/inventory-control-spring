@@ -6,7 +6,10 @@ import com.crud.training.model.CartItem;
 import com.crud.training.model.Product;
 import com.crud.training.repositories.CartItemRepository;
 import com.crud.training.repositories.CartRepository;
+import com.crud.training.services.exceptions.DatabaseException;
 import com.crud.training.services.exceptions.ObjectNotFoundException;
+import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.dao.EmptyResultDataAccessException;
 import org.springframework.stereotype.Service;
 
 @Service
@@ -42,6 +45,23 @@ public class CartItemService {
         cartItem.setTotalPrice();
         cart.addItem(cartItem);
         cartItemRepository.save(cartItem);
+        cartRepository.save(cart);
+    }
+
+    public void editItemQuantity(Long cartId, Long productId, Integer quantity){
+        CartItem item = getCartItem(cartId,productId);
+       try{
+           item.setQuantity(quantity);
+           cartItemRepository.save(item);
+       }catch (ObjectNotFoundException e){
+           throw new ObjectNotFoundException(item.getId());
+       }
+    }
+
+    public void removeItemFromCart(Long cartId, Long productId){
+        Cart cart = cartService.getCart(cartId);
+        CartItem itemToRemove = getCartItem(cartId,productId);
+        cart.removeItem(itemToRemove);
         cartRepository.save(cart);
     }
 
